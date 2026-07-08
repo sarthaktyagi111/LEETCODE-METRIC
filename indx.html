@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LeetCode Metrics Tracker</title>
+  <link rel="stylesheet" href="styling.css" />
+</head>
+<body>
+
+  <div class="container">
+    <header class="header">
+      <h1>LeetCode Metrics Tracker</h1>
+      <p class="subtitle">Track problems solved, difficulty breakdown &amp; solving streaks</p>
+    </header>
+
+    <div class="search-box">
+      <input
+        type="text"
+        id="usernameInput"
+        placeholder="Enter LeetCode username (e.g. SarthakTyagi111)"
+      />
+      <button id="searchBtn">Search</button>
+    </div>
+
+    <div id="loader" class="loader hidden">
+      <div class="spinner"></div>
+      <p>Fetching stats...</p>
+    </div>
+
+    <div id="errorBox" class="error-box hidden"></div>
+
+    <div id="dashboard" class="dashboard hidden">
+
+      <div class="profile-card">
+        <div class="avatar-circle" id="avatarInitial">S</div>
+        <div class="profile-info">
+          <h2 id="profileUsername">username</h2>
+          <p id="profileRanking">Global Rank: --</p>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card total">
+          <span class="stat-label">Total Solved</span>
+          <span class="stat-value" id="totalSolved">0</span>
+        </div>
+        <div class="stat-card easy">
+          <span class="stat-label">Easy</span>
+          <span class="stat-value" id="easySolved">0</span>
+        </div>
+        <div class="stat-card medium">
+          <span class="stat-label">Medium</span>
+          <span class="stat-value" id="mediumSolved">0</span>
+        </div>
+        <div class="stat-card hard">
+          <span class="stat-label">Hard</span>
+          <span class="stat-value" id="hardSolved">0</span>
+        </div>
+      </div>
+
+      <div class="chart-section">
+        <h3>Difficulty Breakdown</h3>
+        <div class="bar-chart" id="barChart">
+          <div class="bar-row">
+            <span class="bar-label">Easy</span>
+            <div class="bar-track">
+              <div class="bar-fill easy-fill" id="easyBar"></div>
+            </div>
+            <span class="bar-count" id="easyCount">0</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">Medium</span>
+            <div class="bar-track">
+              <div class="bar-fill medium-fill" id="mediumBar"></div>
+            </div>
+            <span class="bar-count" id="mediumCount">0</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">Hard</span>
+            <div class="bar-track">
+              <div class="bar-fill hard-fill" id="hardBar"></div>
+            </div>
+            <span class="bar-count" id="hardCount">0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="progress-section">
+        <h3>Overall Acceptance Rate</h3>
+        <div class="progress-ring-wrap">
+          <svg width="140" height="140" viewBox="0 0 140 140">
+            <circle class="ring-bg" cx="70" cy="70" r="60" />
+            <circle class="ring-fill" id="progressRing" cx="70" cy="70" r="60" />
+          </svg>
+          <span class="progress-text" id="progressText">0%</span>
+        </div>
+      </div>
+
+      <div class="recent-section">
+        <h3>Recent Searches</h3>
+        <div id="recentList" class="recent-list"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
